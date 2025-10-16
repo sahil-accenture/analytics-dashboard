@@ -1,183 +1,214 @@
-# Operating System Files
-.DS_Store
-.DS_Store?
-._*
-.Spotlight-V100
-.Trashes
-ehthumbs.db
-Thumbs.db
-desktop.ini
-
-# IDE and Editor Files
-.vscode/
-.idea/
-*.swp
-*.swo
-*~
-.project
-.metadata
-.classpath
-.settings/
-
-# Node.js (Frontend and Backend-Node)
+# Dependencies and packages - DO NOT COMMIT
 node_modules/
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-lerna-debug.log*
-.npm
-.eslintcache
-.node_repl_history
-*.tgz
-.yarn-integrity
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
+**/node_modules/
+# npm-debug.log*
+# yarn-debug.log*
+# yarn-error.log*
 
-# Python (Backend-Python)
-__pycache__/
-*.py[cod]
-*$py.class
-*.so
-.Python
-build/
-develop-eggs/
-dist/
-downloads/
-eggs/
-.eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
-wheels/
-pip-wheel-metadata/
-share/python-wheels/
-*.egg-info/
-.installed.cfg
-*.egg
-MANIFEST
-.env
-.venv
-env/
-venv/
-ENV/
-env.bak/
-venv.bak/
-.python-version
+# # Package lock files - DO NOT COMMIT
+# package-lock.json
+# **/package-lock.json
+# yarn.lock
+# **/yarn.lock
+# pnpm-lock.yaml
+# **/pnpm-lock.yaml
 
-# TypeScript
-*.tsbuildinfo
-.tscache/
+# # Python
+# __pycache__/
+# *.py[cod]
+# *$py.class
+# *.so
+# .Python
+# env/
+# venv/
+# ENV/
+# env.bak/
+# venv.bak/
+# pip-log.txt
+# pip-delete-this-directory.txt
+# .pytest_cache/
+# .coverage
+# htmlcov/
+# .tox/
+# .cache
+# nosetests.xml
+# coverage.xml
+# *.cover
+# .hypothesis/
+# .pytest_cache/
 
-# Build outputs
-/build
-/dist
-/out
-*.map
+# # Build directories
+# build/
+# dist/
+# *.egg-info/
 
-# Environment Variables
-.env
-.env.local
-.env.development
-.env.test
-.env.production
-.env.staging
+# # Frontend build
+# frontend/build/
+# frontend/dist/
 
-# Logs
-logs/
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-lerna-debug.log*
-.pnpm-debug.log*
+# # Backend build
+# backend-node/dist/
+# backend-node/build/
+# backend-python/dist/
+# backend-python/build/
 
-# Runtime data
-pids
-*.pid
-*.seed
-*.pid.lock
+# # Environment variables
+# .env
+# .env.local
+# .env.development.local
+# .env.test.local
+# .env.production.local
 
-# Coverage directory used by tools like istanbul
-coverage/
-*.lcov
-.nyc_output
+# # Database
+# *.db
+# *.sqlite
+# *.sqlite3
+# database/data/
+# postgres-data/
 
-# Docker
-.dockerignore
-docker-compose.override.yml
+# # Logs
+# logs/
+# *.log
+# npm-debug.log*
+# yarn-debug.log*
+# yarn-error.log*
+# lerna-debug.log*
 
-# Database
-*.db
-*.sqlite
-*.sqlite3
+# # Runtime data
+# pids/
+# *.pid
+# *.seed
+# *.pid.lock
 
-# Redis
-dump.rdb
+# # Coverage directory used by tools like istanbul
+# coverage/
+# *.lcov
 
-# Cache and temporary files
-.cache/
-.tmp/
-.temp/
-*.tmp
-*.temp
-.sass-cache/
-.connect.lock
-.typings
+# # nyc test coverage
+# .nyc_output
 
-# Dependency directories
-jspm_packages/
+# # Grunt intermediate storage (https://gruntjs.com/creating-plugins#storing-task-files)
+# .grunt
 
-# Optional npm cache directory
-.npm
+# # Bower dependency directory (https://bower.io/)
+# bower_components
 
-# Optional REPL history
-.node_repl_history
+# # node-waf configuration
+# .lock-wscript
 
-# Output of 'npm pack'
-*.tgz
+# # Compiled binary addons (https://nodejs.org/api/addons.html)
+# build/Release
 
-# Yarn Integrity file
-.yarn-integrity
+# # TypeScript cache
+# *.tsbuildinfo
 
-# parcel-bundler cache (https://parceljs.org/)
-.parcel-cache
+# # Optional npm cache directory
+# .npm
 
-# Next.js build output
-.next
+# # Optional eslint cache
+# .eslintcache
 
-# Nuxt.js build / generate output
-.nuxt
-dist
+# # Optional REPL history
+# .node_repl_history
 
-# Gatsby files
-.cache/
-public
+# # Output of 'npm pack'
+# *.tgz
 
-# Storybook build outputs
-.out
-.storybook-out
+# # Yarn Integrity file
+# .yarn-integrity
 
-# Temporary folders
-tmp/
-temp/
+# # IDE and editor files
+# .vscode/settings.json
+# .vscode/launch.json
+# .vscode/extensions.json
+# .idea/
+# *.swp
+# *.swo
+# *~
 
-# OS generated files
-.DS_Store
-.DS_Store?
-._*
-.Spotlight-V100
-.Trashes
-ehthumbs.db
-Thumbs.db
+# # OS generated files
+# .DS_Store
+# .DS_Store?
+# ._*
+# .Spotlight-V100
+# .Trashes
+# ehthumbs.db
+# Thumbs.db
 
-# Application specific
-# Add any project-specific files or directories here
-analytics-data/
-reports/
-*.csv
-*.xlsx
-*.json.backup
+# # Docker
+# docker-compose.override.yml
+# .dockerignore
+
+# # Redis dump files
+# dump.rdb
+
+# # Temporary files
+# tmp/
+# temp/
+
+# # Cache directories
+# .cache/
+# .parcel-cache/
+
+# # ESLint cache
+# .eslintcache
+
+# # Prettier cache
+# .prettiercache
+
+# # Jest cache
+# .jest/
+
+# # Webpack cache
+# .webpack/
+
+# # Optional stylelint cache
+# .stylelintcache
+
+# # Microbundle cache
+# .rpt2_cache/
+# .rts2_cache_cjs/
+# .rts2_cache_es/
+# .rts2_cache_umd/
+
+# # Optional REPL history
+# .node_repl_history
+
+# # Stores VSCode versions used for testing VSCode extensions
+# .vscode-test
+
+# # Serverless directories
+# .serverless/
+
+# # FuseBox cache
+# .fusebox/
+
+# # DynamoDB Local files
+# .dynamodb/
+
+# # TernJS port file
+# .tern-port
+
+# # Stores VSCode versions used for testing VSCode extensions
+# .vscode-test/
+
+# # yarn v2
+# .yarn/cache
+# .yarn/unplugged
+# .yarn/build-state.yml
+# .yarn/install-state.gz
+# .pnp.*
+
+# # Analytics and monitoring data
+# analytics-data/
+# monitoring-logs/
+# metrics/
+
+# # SSL certificates (if any)
+# *.key
+# *.crt
+# *.pem
+
+# # Backup files
+# *.bak
+# *.backup
