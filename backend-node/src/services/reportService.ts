@@ -1,7 +1,5 @@
-import { Injectable } from 'tsyringe';
 import { AnalyticsRepo } from '../repositories/analyticsRepo';
 
-@Injectable()
 export class ReportService {
     private analyticsRepo: AnalyticsRepo;
 

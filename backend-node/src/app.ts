@@ -6,11 +6,11 @@ import { proxyMiddleware } from './middleware/proxy';
 import { eventEmitter } from './events/eventEmitter';
 
 const app = express();
-const PORT = process.env.PORT || 5000;
 
 // Middleware
 app.use(cors());
 app.use(bodyParser.json());
+app.use(bodyParser.urlencoded({ extended: true }));
 app.use(proxyMiddleware);
 
 // Routes
@@ -22,7 +22,5 @@ eventEmitter.on('dataIngested', (data) => {
     // Additional logic can be added here
 });
 
-// Start the server
-app.listen(PORT, () => {
-    console.log(`Server is running on http://localhost:${PORT}`);
-});
+// Export the app
+export { app };

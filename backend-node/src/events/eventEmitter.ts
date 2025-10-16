@@ -1,8 +1,4 @@
 import { EventEmitter } from 'events';
-
-const eventEmitter = new EventEmitter();
-
-import { EventEmitter } from 'events';
 import axios from 'axios';
 
 /**
@@ -24,6 +20,12 @@ class AnalyticsEventEmitter extends EventEmitter {
     this.on('data:ingested', async (data) => {
       console.log('📊 Data ingestion event triggered');
       await this.notifyPythonService(data);
+    });
+
+    // Listen for dataIngested events (backwards compatibility)
+    this.on('dataIngested', (data) => {
+      console.log('New data ingested:', data);
+      // Additional logic to notify analytics service can be added here
     });
 
     // Listen for analytics computation requests
@@ -57,9 +59,4 @@ class AnalyticsEventEmitter extends EventEmitter {
 }
 
 export const eventEmitter = new AnalyticsEventEmitter();
-eventEmitter.on('dataIngested', (data) => {
-    console.log('New data ingested:', data);
-    // Additional logic to notify analytics service can be added here
-});
-
 export default eventEmitter;

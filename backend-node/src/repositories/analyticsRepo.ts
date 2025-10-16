@@ -1,35 +1,76 @@
-import { Pool } from 'pg'; // or import { MongoClient } from 'mongodb'; for MongoDB
+import { MongoClient, Db, Collection, ObjectId } from 'mongodb';
 
-class AnalyticsRepo {
-    private db: Pool; // or private db: MongoClient; for MongoDB
+export class AnalyticsRepo {
+    private client: MongoClient;
+    private db: Db | null = null;
+    private connectionUrl: string;
+    private dbName: string;
 
     constructor() {
-        this.db = new Pool({
-            user: 'your_username',
-            host: 'localhost',
-            database: 'your_database',
-            password: 'your_password',
-            port: 5432, // or the port for MongoDB
-        });
+        this.connectionUrl = process.env.MONGODB_URL || 'mongodb://localhost:27017/';
+        this.dbName = process.env.DB_NAME || 'analytics_dashboard';
+        this.client = new MongoClient(this.connectionUrl);
+    }
+
+    private async connect(): Promise<Db> {
+        if (!this.db) {
+            await this.client.connect();
+            this.db = this.client.db(this.dbName);
+            console.log('✅ Connected to MongoDB');
+        }
+        return this.db;
+    }
+
+    private async getCollection(collectionName: string): Promise<Collection> {
+        const db = await this.connect();
+        return db.collection(collectionName);
+    }
+
+    async getData(filters: any): Promise<any> {
+        try {
+            const collection = await this.getCollection('analytics');
+            const data = await collection.find(filters).toArray();
+            return data;
+        } catch (error) {
+            console.error('❌ Error fetching data from MongoDB:', error);
+            throw error;
+        }
     }
 
     async getAnalyticsData(filters: any): Promise<any> {
-        // Implement logic to fetch analytics data based on filters
-        const query = 'SELECT * FROM analytics_table WHERE ...'; // Adjust query based on filters
-        const result = await this.db.query(query);
-        return result.rows;
+        return this.getData(filters);
     }
 
     async saveAnalyticsData(data: any): Promise<void> {
-        // Implement logic to save analytics data
-        const query = 'INSERT INTO analytics_table (column1, column2) VALUES ($1, $2)'; // Adjust as needed
-        await this.db.query(query, [data.column1, data.column2]);
+        try {
+            const collection = await this.getCollection('analytics');
+            await collection.insertOne({
+                ...data,
+                createdAt: new Date(),
+            });
+            console.log('✅ Data saved to MongoDB');
+        } catch (error) {
+            console.error('❌ Error saving data to MongoDB:', error);
+            throw error;
+        }
     }
 
     async deleteAnalyticsData(id: string): Promise<void> {
-        // Implement logic to delete analytics data
-        const query = 'DELETE FROM analytics_table WHERE id = $1';
-        await this.db.query(query, [id]);
+        try {
+            const collection = await this.getCollection('analytics');
+            await collection.deleteOne({ _id: new ObjectId(id) });
+            console.log('✅ Data deleted from MongoDB');
+        } catch (error) {
+            console.error('❌ Error deleting data from MongoDB:', error);
+            throw error;
+        }
+    }
+
+    async close(): Promise<void> {
+        if (this.client) {
+            await this.client.close();
+            console.log('✅ MongoDB connection closed');
+        }
     }
 
     // Add more methods as needed for your analytics operations
