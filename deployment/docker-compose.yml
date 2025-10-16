@@ -1,0 +1,60 @@
+version: '3.8'
+
+services:
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend-node
+    environment:
+      - REACT_APP_API_URL=http://backend-node:5000
+
+  backend-node:
+    build:
+      context: ./backend-node
+      dockerfile: Dockerfile
+    ports:
+      - "5000:5000"
+    depends_on:
+      - backend-python
+      - database
+    environment:
+      - DATABASE_URL=postgres://user:password@database:5432/mydb
+
+  backend-python:
+    build:
+      context: ./backend-python
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    depends_on:
+      - database
+    environment:
+      - DATABASE_URL=postgres://user:password@database:5432/mydb
+
+  database:
+    image: postgres:latest
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_USER=user
+      - POSTGRES_PASSWORD=password
+      - POSTGRES_DB=mydb
+
+  cache:
+    image: redis:latest
+    ports:
+      - "6379:6379"
+
+  message-queue:
+    image: rabbitmq:latest
+    ports:
+      - "5672:5672"
+      - "15672:15672"  # RabbitMQ management UI
+
+networks:
+  default:
+    driver: bridge
